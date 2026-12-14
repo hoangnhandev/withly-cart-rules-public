@@ -1,0 +1,21 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "tier-discount"
+handle = "tier-discount"
+uid = "04060774-5542-a5a7-0a24-791536ea9a541c90a022"
+type = "function"
+description = "Applies wholesale quantity-tier discounts"
+
+  [[extensions.targeting]]
+  target = "cart.lines.discounts.generate.run"
+  input_query = "src/run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui.paths]
+  create = "/"
+  details = "/"

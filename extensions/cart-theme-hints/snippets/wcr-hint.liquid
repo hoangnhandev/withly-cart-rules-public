@@ -1,0 +1,66 @@
+{%- comment -%}
+  One cart line's hint, or nothing. Inputs: rules (the mirror's "r" object), item (line item).
+  Same matching and order as extensions/checkout-cart-line-rules/src/message.ts:
+  variant rule, else product rule; minimum, then multiple, then next tier / tier applied.
+{%- endcomment -%}
+{%- liquid
+  assign vkey = 'v' | append: item.variant_id
+  assign pkey = 'p' | append: item.product_id
+  assign e = rules[vkey]
+  unless e.m >= 1 and e.x >= 1
+    assign e = rules[pkey]
+  endunless
+  assign q = item.quantity
+  assign kind = ''
+  if e.m >= 1 and e.x >= 1 and q >= 1
+    assign rem = q | modulo: e.x
+    if q < e.m
+      assign kind = 'minimum'
+      assign more = e.m | minus: q
+    elsif e.x > 1 and rem != 0
+      assign lower = q | minus: rem
+      assign higher = lower | plus: e.x
+      if lower >= e.m
+        assign kind = 'multiple'
+      else
+        assign kind = 'multiple_no_lower'
+      endif
+    else
+      assign next_q = 0
+      assign cur_q = 0
+      for t in e.t
+        assign tq = t[0]
+        assign tp = t[1]
+        if tq >= 1 and tp > 0
+          if tq > q
+            if next_q == 0 or tq < next_q
+              assign next_q = tq
+              assign next_p = tp
+            endif
+          elsif tq > cur_q
+            assign cur_q = tq
+            assign cur_p = tp
+          endif
+        endif
+      endfor
+      if next_q > 0
+        assign kind = 'next_tier'
+        assign more = next_q | minus: q
+      elsif cur_q > 0
+        assign kind = 'tier_applied'
+      endif
+    endif
+  endif
+-%}
+{%- case kind -%}
+  {%- when 'minimum' -%}
+    <span class="wcr-hint__msg" data-wcr-tone="warning">{{ 'cart_hints.minimum' | t: min: e.m, more: more }}</span>
+  {%- when 'multiple' -%}
+    <span class="wcr-hint__msg" data-wcr-tone="warning">{{ 'cart_hints.multiple' | t: multiple: e.x, lower: lower, higher: higher }}</span>
+  {%- when 'multiple_no_lower' -%}
+    <span class="wcr-hint__msg" data-wcr-tone="warning">{{ 'cart_hints.multiple_no_lower' | t: multiple: e.x, higher: higher }}</span>
+  {%- when 'next_tier' -%}
+    <span class="wcr-hint__msg" data-wcr-tone="info">{{ 'cart_hints.next_tier' | t: more: more, percent: next_p }}</span>
+  {%- when 'tier_applied' -%}
+    <span class="wcr-hint__msg" data-wcr-tone="success">{{ 'cart_hints.tier_applied' | t: percent: cur_p }}</span>
+{%- endcase -%}

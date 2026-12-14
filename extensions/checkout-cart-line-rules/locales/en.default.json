@@ -1,0 +1,8 @@
+{
+  "name": "Wholesale cart-line messages",
+  "minimum": "Minimum order is {{min}}. Add {{more}} more.",
+  "multiple": "Sold in multiples of {{multiple}}. Change the quantity to {{lower}} or {{higher}}.",
+  "multipleNoLower": "Sold in multiples of {{multiple}}. Change the quantity to {{higher}}.",
+  "nextTier": "Add {{more}} more to get {{percent}}% off.",
+  "tierApplied": "{{percent}}% wholesale discount applied."
+}

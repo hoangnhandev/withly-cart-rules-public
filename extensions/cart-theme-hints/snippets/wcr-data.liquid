@@ -1,0 +1,16 @@
+{%- comment -%}
+  Data for assets/cart-hints.js: rules mirror, the current cart lines, and the copy
+  (rendered through the locale with %placeholders% so there is one source of text).
+  Input: rules_json (the mirror value as JSON). Nothing here calls our server.
+{%- endcomment -%}
+<script type="application/json" data-wcr-rules>{{ rules_json }}</script>
+<script type="application/json" data-wcr-lines>[
+  {%- for item in cart.items -%}[{{ item.variant_id }},{{ item.product_id }},{{ item.quantity }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+]</script>
+<script type="application/json" data-wcr-copy>{
+  "minimum": {{ 'cart_hints.minimum' | t: min: '%min%', more: '%more%' | json }},
+  "multiple": {{ 'cart_hints.multiple' | t: multiple: '%multiple%', lower: '%lower%', higher: '%higher%' | json }},
+  "multiple_no_lower": {{ 'cart_hints.multiple_no_lower' | t: multiple: '%multiple%', higher: '%higher%' | json }},
+  "next_tier": {{ 'cart_hints.next_tier' | t: more: '%more%', percent: '%percent%' | json }},
+  "tier_applied": {{ 'cart_hints.tier_applied' | t: percent: '%percent%' | json }}
+}</script>

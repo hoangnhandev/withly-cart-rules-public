@@ -1,0 +1,27 @@
+query RunInput {
+  buyerJourney {
+    step
+  }
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+          }
+        }
+      }
+    }
+  }
+  validation {
+    metafield(namespace: "$app:wholesale_rules", key: "cart_validation") {
+      value
+    }
+  }
+}

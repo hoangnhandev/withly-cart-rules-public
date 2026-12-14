@@ -1,0 +1,14 @@
+{
+  "name": "Cart Rules for this product",
+  "heading": "Withly Cart Rules",
+  "loading": "Loading rules…",
+  "loadError": "Couldn't load Cart Rules for this product.",
+  "empty": "No Cart Rules apply to this product yet.",
+  "variantScope": "Variant rule",
+  "productScope": "Product rule",
+  "status": { "active": "Active", "draft": "Draft", "disabled": "Disabled" },
+  "edit": "Edit in Cart Rules",
+  "quickEdit": "Quick edit",
+  "create": "Create a rule",
+  "openApp": "Open Cart Rules"
+}

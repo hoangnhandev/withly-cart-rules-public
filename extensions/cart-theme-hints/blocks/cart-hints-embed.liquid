@@ -1,0 +1,25 @@
+{%- comment -%}
+  App embed for cart drawers and cart pages (Dawn #CartDrawer-Item-N / #CartItem-N rows,
+  Horizon .cart-items__table-row[data-key] rows).
+  Outputs only data; assets/cart-hints.js places the hints. Nothing renders when the
+  shop has no rules mirror. Data source: app-owned shop metafield $app / checkout_rules.
+{%- endcomment -%}
+{%- liquid
+  assign wcr_mirror = shop.metafields['$app'].checkout_rules.value
+  assign wcr_json = wcr_mirror | json
+-%}
+{%- if wcr_mirror.r != blank -%}
+  <div hidden data-wcr-embed data-wcr-source="$app">
+    {%- render 'wcr-styles' -%}
+    {%- render 'wcr-data', rules_json: wcr_json -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.cart_hints_embed.name",
+  "target": "body",
+  "javascript": "cart-hints.js",
+  "settings": []
+}
+{% endschema %}

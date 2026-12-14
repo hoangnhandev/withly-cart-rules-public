@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model WholesaleRule {
+  id               String   @id @default(uuid())
+  shop             String
+  title            String
+  status           String   @default("draft")
+  targetType       String
+  targetId         String
+  productId        String?
+  moq              Int
+  casePackMultiple Int
+  discountTiers    String   @default("[]")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([shop, status])
+}
+
+model ShopFunctionBinding {
+  shop                 String   @id
+  validationOwnerId    String?
+  discountOwnerId      String?
+  validationFunctionId String?
+  discountFunctionId   String?
+  updatedAt            DateTime @updatedAt
+}
+
+model ShopOnboarding {
+  shop                    String    @id
+  guideDismissed          Boolean   @default(false)
+  testedRuleId            String?
+  testedConfigFingerprint String?
+  testedAt                DateTime?
+  updatedAt               DateTime  @updatedAt
+}
+
+/// Install/uninstall timestamps used to ignore stale uninstall and shop/redact webhooks after reinstall.
+model ShopLifecycle {
+  shop          String    @id
+  installedAt   DateTime?
+  uninstalledAt DateTime?
+  updatedAt     DateTime  @updatedAt
+}
+
+/// Per-shop web pixel settings for the checkout-blocked Flow trigger.
+/// ingestToken is a shop-scoped shared secret for the public pixel ingest
+/// endpoint. It is not a Shopify access token.
+model ShopFlowPixel {
+  shop        String   @id
+  ingestToken String
+  webPixelId  String?
+  ingestUrl   String?
+  updatedAt   DateTime @updatedAt
+}
+
+/// Short-lived dedupe and rate-limit rows for Flow ingest. No buyer identity.
+model FlowTriggerDedupe {
+  id        String   @id
+  shop      String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([shop, createdAt])
+  @@index([expiresAt])
+}

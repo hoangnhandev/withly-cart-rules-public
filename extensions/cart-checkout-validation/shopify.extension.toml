@@ -1,0 +1,17 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "cart-checkout-validation"
+handle = "cart-checkout-validation"
+uid = "9beb9559-a34a-eca2-aa94-2cf3baa77d52afcba76e"
+type = "function"
+description = "Validates MOQ and case-pack rules at checkout"
+
+  [[extensions.targeting]]
+  target = "cart.validations.generate.run"
+  input_query = "src/run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"

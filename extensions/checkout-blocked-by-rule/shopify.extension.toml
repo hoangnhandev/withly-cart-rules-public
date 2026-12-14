@@ -1,0 +1,41 @@
+# Shopify Flow trigger: "Checkout blocked by cart rule".
+# Merchants start a workflow when a buyer is blocked at checkout by a Cart Rule.
+# The payload contains only rule and product data. No buyer personal data.
+# Handle must stay stable after first `shopify app dev` / deploy.
+
+[[extensions]]
+name = "Checkout blocked by cart rule"
+type = "flow_trigger"
+handle = "checkout-blocked-by-rule"
+description = "Starts a workflow when a Cart Rule blocks checkout (min qty or case-pack). May miss events if the pixel is blocked or consent is declined."
+
+[settings]
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "Rule id"
+  description = "The Cart Rule that blocked checkout, or unknown if the rule could not be matched."
+
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "Rule name"
+  description = "The merchant-facing name of the Cart Rule, or unknown."
+
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "Product id"
+  description = "The product or variant identifier of the blocked line, or of the matched Cart Rule when the line is not in the event. unknown if neither is available."
+
+  [[settings.fields]]
+  type = "number_decimal"
+  key = "Quantity"
+  description = "The quantity on the blocked checkout line. 0 when it cannot be read from the checkout or cart."
+
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "Alert type"
+  description = "The checkout alert type, such as MERCHANDISE_ERROR or CHECKOUT_ERROR."
+
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "Message"
+  description = "The buyer-facing block message, with no customer personal data."

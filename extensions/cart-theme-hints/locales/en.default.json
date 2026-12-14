@@ -1,0 +1,9 @@
+{
+  "cart_hints": {
+    "minimum": "Minimum order is {{ min }}. Add {{ more }} more.",
+    "multiple": "Sold in multiples of {{ multiple }}. Change the quantity to {{ lower }} or {{ higher }}.",
+    "multiple_no_lower": "Sold in multiples of {{ multiple }}. Change the quantity to {{ higher }}.",
+    "next_tier": "Add {{ more }} more to get {{ percent }}% off.",
+    "tier_applied": "{{ percent }}% wholesale discount applied."
+  }
+}

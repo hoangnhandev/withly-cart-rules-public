@@ -1,0 +1,50 @@
+{%- comment -%}
+  Cart page app block. Server-renders (hidden) a list of the lines that have a hint.
+  On Dawn- and Horizon-family themes the script places each hint under its line and
+  keeps this list hidden; on other themes it reveals the list if it has a hint. Data source: app-owned shop metafield $app / checkout_rules.
+{%- endcomment -%}
+{%- liquid
+  assign wcr_mirror = shop.metafields['$app'].checkout_rules.value
+  assign wcr_json = wcr_mirror | json
+  assign wcr_rules = wcr_mirror.r
+-%}
+{%- if wcr_rules != blank -%}
+  {%- capture wcr_items -%}
+    {%- for item in cart.items -%}
+      {%- capture wcr_hint -%}{%- render 'wcr-hint', rules: wcr_rules, item: item -%}{%- endcapture -%}
+      {%- comment -%} Emit a line only when the snippet produced a real hint (never a title on its own). {%- endcomment -%}
+      {%- if wcr_hint contains 'wcr-hint__msg' -%}
+        <li class="wcr-hint" data-wcr-line="{{ forloop.index }}"><span class="wcr-hint__title">{{ item.product.title | escape }}</span> {{ wcr_hint | strip }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign wcr_items = wcr_items | strip -%}
+  {%- comment -%}
+    Always rendered with `hidden`: nothing from Liquid is visible before the script runs.
+    The script keeps it hidden when the hints sit under the lines (Dawn / Horizon rows) and
+    shows it only on themes whose rows it can't place hints in, and only if it holds a hint.
+    With no line hint there is no heading and no list item at all.
+  {%- endcomment -%}
+  <div class="wcr-hints" hidden data-wcr-hints data-wcr-source="$app" {{ block.shopify_attributes }}>
+    {%- render 'wcr-styles' -%}
+    {%- render 'wcr-data', rules_json: wcr_json -%}
+    {%- if wcr_items != '' -%}
+      {%- if block.settings.heading != blank -%}
+        <p class="wcr-hints__heading">{{ block.settings.heading | escape }}</p>
+      {%- endif -%}
+      <ul class="wcr-hints__list" data-wcr-list>{{ wcr_items }}</ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.cart_hints.name",
+  "target": "section",
+  "enabled_on": { "templates": ["cart"] },
+  "javascript": "cart-hints.js",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:settings.heading.label", "info": "t:settings.heading.info" }
+  ]
+}
+{% endschema %}

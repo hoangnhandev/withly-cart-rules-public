@@ -1,0 +1,12 @@
+api_version = "2026-10"
+
+[[extensions]]
+# Product details page block: which Cart Rules apply to this product.
+name = "t:name"
+handle = "product-rules-block"
+uid = "961784c5-fa76-8a50-64af-18c52bbc8a173f804cb1"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  module = "./src/BlockExtension.jsx"
+  target = "admin.product-details.block.render"

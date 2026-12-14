@@ -1,0 +1,17 @@
+{
+  "name": "Withly Cart Rules",
+  "description": "Minimum order quantities, case packs, and volume discounts enforced in Shopify checkout.",
+  "scripts": {
+    "dokku": {
+      "predeploy": "npm run setup"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1
+    }
+  },
+  "DOKKU_SCALE": {
+    "web": 1
+  }
+}

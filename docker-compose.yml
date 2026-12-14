@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: wholesale-cart-rules-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: wholesale_cart_rules
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wholesale_cart_rules -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/wholesale_cart_rules?schema=public"
+      NODE_ENV: test
+    command: sh -c "npx prisma migrate deploy && npm test"
+
+volumes:
+  postgres_data:

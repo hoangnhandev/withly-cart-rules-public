@@ -1,0 +1,22 @@
+FROM node:22-alpine
+
+RUN apk add --no-cache openssl
+
+WORKDIR /app
+
+ENV NODE_ENV=test
+
+COPY package.json package-lock.json ./
+COPY extensions/cart-checkout-validation/package.json extensions/cart-checkout-validation/package.json
+COPY extensions/tier-discount/package.json extensions/tier-discount/package.json
+COPY extensions/product-rules-block/package.json extensions/product-rules-block/package.json
+COPY extensions/product-rules-action/package.json extensions/product-rules-action/package.json
+COPY extensions/checkout-cart-line-rules/package.json extensions/checkout-cart-line-rules/package.json
+
+RUN npm ci
+
+COPY . .
+
+RUN npx prisma generate
+
+CMD ["npm", "test"]

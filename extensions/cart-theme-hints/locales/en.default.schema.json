@@ -1,0 +1,9 @@
+{
+  "blocks": {
+    "cart_hints": { "name": "Cart Rules hints" },
+    "cart_hints_embed": { "name": "Cart Rules hints (cart drawer)" }
+  },
+  "settings": {
+    "heading": { "label": "Heading", "info": "Optional. Shown above the list on the cart page." }
+  }
+}

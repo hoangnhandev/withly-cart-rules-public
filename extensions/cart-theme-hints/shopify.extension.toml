@@ -1,0 +1,7 @@
+# Storefront (all plans) cart-line hints: cart page app block + cart drawer app
+# embed. Reads the app-owned $app checkout_rules shop metafield in Liquid and
+# shows the same minimum / multiple / tier copy as checkout-cart-line-rules.
+# Display only; enforcement stays in the Functions. No calls to our server.
+name = "Cart Rules hints"
+type = "theme"
+uid = "6c9f15f0-46af-ca2f-05b2-0256a89dbf03fcdab67b"

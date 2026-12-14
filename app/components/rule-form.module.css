@@ -1,0 +1,103 @@
+.ruleEditorContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+  .ruleEditorContainer {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sidebarColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .sidebarSticky {
+    position: sticky;
+    top: 24px;
+  }
+}
+.gridTwoCols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .gridTwoCols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tierRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 12px;
+  background-color: #fafbfb;
+  border: 1px solid #e1e3e5;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 480px) {
+  .tierRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.presetPacks {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.presetButton {
+  background: #f1f2f3;
+  border: 1px solid #c9cccf;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #202223;
+}
+
+.presetButton:hover {
+  background: #e4e5e7;
+}
+
+.errorBanner {
+  background-color: #fef1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #9f1239;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.fieldError {
+  color: #d82c0d;
+  font-size: 12px;
+  margin-top: 4px;
+}

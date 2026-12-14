@@ -1,0 +1,46 @@
+# Production Shopify app for Withly Cart Rules (organization Withly).
+# Host: https://withly-cart-rules.withly.org
+# Local development uses `shopify app config link --config dev` and does not edit this file.
+# shopify.app.dev.toml and the API secret stay uncommitted.
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "abae854572a905c71b32e09d1d06ede9"
+name = "Withly Cart Rules"
+application_url = "https://withly-cart-rules.withly.org"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,read_validations,write_validations,write_discounts,write_pixels,read_customer_events"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/data_request"
+  compliance_topics = [ "customers/data_request" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/redact"
+  compliance_topics = [ "customers/redact" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop/redact"
+  compliance_topics = [ "shop/redact" ]
+[auth]
+redirect_urls = [ "https://withly-cart-rules.withly.org/auth/callback" ]
+
+[build]
+automatically_update_urls_on_dev = false
+
+[network_access]
+allowed_sources = []

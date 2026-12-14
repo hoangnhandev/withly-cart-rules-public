@@ -1,0 +1,4 @@
+{
+  "name": "Cart & Checkout Validation",
+  "description": "Validates MOQ and case-pack rules in cart and checkout"
+}

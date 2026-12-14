@@ -1,0 +1,37 @@
+# Storefront web pixel: posts checkout alert_displayed events for Cart Rule
+# blocks to the app ingest endpoint. No buyer personal data is sent.
+# analytics=true so the pixel follows the shop's customer privacy banner
+# (events can be missing — the Flow trigger is best-effort).
+# uid is assigned by Shopify CLI on first dev/build; do not invent one.
+
+name = "Checkout blocked pixel"
+type = "web_pixel_extension"
+handle = "checkout-blocked-pixel"
+runtime_context = "strict"
+
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+[settings]
+type = "object"
+
+[settings.fields.shopDomain]
+name = "Shop domain"
+description = "The shop domain that owns this pixel."
+type = "single_line_text_field"
+validations = [{ name = "min", value = "1" }]
+
+[settings.fields.ingestUrl]
+name = "Ingest URL"
+description = "App endpoint that receives checkout-blocked alerts."
+type = "single_line_text_field"
+validations = [{ name = "min", value = "1" }]
+
+[settings.fields.ingestToken]
+name = "Ingest token"
+description = "Shop-scoped token used to HMAC-sign ingest requests."
+type = "single_line_text_field"
+validations = [{ name = "min", value = "1" }]

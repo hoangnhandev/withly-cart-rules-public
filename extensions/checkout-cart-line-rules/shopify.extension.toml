@@ -1,0 +1,18 @@
+api_version = "2026-10"
+
+[[extensions]]
+# Buyer-facing message under each cart line in checkout: minimum, multiple,
+# next discount tier. Display only; enforcement stays in the Functions.
+name = "t:name"
+handle = "checkout-cart-line-rules"
+uid = "ce4b9d1c-7693-ac83-2b39-dacad96b7b22ad4ede50"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  module = "./src/CartLineRules.jsx"
+  target = "purchase.checkout.cart-line-item.render-after"
+
+  # Read access limited to the app-owned mirror written by the app's publish path.
+  [[extensions.metafields]]
+  namespace = "$app"
+  key = "checkout_rules"

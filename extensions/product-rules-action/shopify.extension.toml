@@ -1,0 +1,12 @@
+api_version = "2026-10"
+
+[[extensions]]
+# Product details "More actions" modal: create or edit this product's rule.
+name = "t:name"
+handle = "product-rules-action"
+uid = "1fdab0e9-7aca-4d12-9ebe-4318bfa23dee774a02ac"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  module = "./src/ActionExtension.jsx"
+  target = "admin.product-details.action.render"

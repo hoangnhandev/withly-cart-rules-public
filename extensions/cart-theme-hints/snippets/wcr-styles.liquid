@@ -1,0 +1,15 @@
+{%- comment -%}
+  Cart hint styles, inlined instead of a "stylesheet" entry in the block schema: a schema
+  stylesheet becomes a render-blocking <link> in every storefront page's <head> (one extra
+  request before first paint, even for shops with no rules). Rendered only when the shop
+  has rules, inside the hidden data container (a <style> applies document-wide even there).
+{%- endcomment -%}
+<style>
+.wcr-hints{margin:1rem 0}.wcr-hints[hidden],[data-wcr-embed][hidden],.wcr-hints__list:empty{display:none!important}
+.wcr-hints__heading{margin:0 0 .5rem;font-weight:600}
+.wcr-hints__list{list-style:none;margin:0;padding:0}
+.wcr-hint{margin:.4rem 0 0;font-size:.875em;line-height:1.4}
+.wcr-hint__title{font-weight:600;margin-right:.4rem}
+.wcr-hint__msg[data-wcr-tone=warning]{color:#8a6100}
+.wcr-hint__msg[data-wcr-tone=success]{color:#0b6e3e}
+</style>
